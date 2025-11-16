@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ticket Status Update</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background-color: #f8f9fa; padding: 20px; text-align: center; }
+        .content { padding: 20px; }
+        .footer { margin-top: 20px; padding: 20px; text-align: center; font-size: 12px; color: #6c757d; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Ticket Status Update</h1>
+    </div>
+
+    <div class="content">
+        <p>Dear <span th:text="${name}">User</span>,</p>
+
+        <p>The status of your ticket <strong th:text="${ticketTitle}">Ticket Title</strong>
+            (ID: <span th:text="${ticketId}">123</span>) has been updated.</p>
+
+        <p><strong>Old Status:</strong> <span th:text="${oldStatus}">Old Status</span></p>
+        <p><strong>New Status:</strong> <span th:text="${newStatus}">New Status</span></p>
+        <p><strong>Updated by:</strong> <span th:text="${updaterName}">Admin</span></p>
+
+        <p>You can view the ticket at:
+            <a th:href="${ticketUrl}" th:text="${ticketUrl}">Ticket Link</a></p>
+    </div>
+
+    <div class="footer">
+        <p>© <span th:text="${currentYear}">2023</span> Helpdesk Platform. All rights reserved.</p>
+    </div>
+</div>
+</body>
+</html>
